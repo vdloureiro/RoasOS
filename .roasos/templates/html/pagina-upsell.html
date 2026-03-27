@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta Exclusiva — {{NOME_UPSELL}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 500: '{{COR_PRIMARIA|#3b82f6}}', 600: '#2563eb' },
+                        cta: { DEFAULT: '{{COR_CTA|#22c55e}}' },
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        glow: { '0%': { boxShadow: '0 0 5px rgba(34,197,94,0.4)' }, '100%': { boxShadow: '0 0 25px rgba(34,197,94,0.8)' } },
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0f172a; color: #f1f5f9; }
+        .gradient-text { background: linear-gradient(135deg, {{COR_PRIMARIA|#3b82f6}}, {{COR_SECUNDARIA|#8b5cf6}}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-button { background: linear-gradient(135deg, {{COR_CTA|#22c55e}}, #16a34a); }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(34,197,94,0.4); }
+        .card-dark { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 12px; overflow: hidden; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- BARRA DE PARABENS -->
+    <div class="bg-gradient-to-r from-green-600 to-emerald-500 py-3 text-center">
+        <p class="text-white font-bold text-sm md:text-base animate-pulse-slow">
+            &#127881; PARABENS! Sua compra foi confirmada! Confira a oferta exclusiva abaixo &#127881;
+        </p>
+    </div>
+
+    <!-- ALERTA DE EXCLUSIVIDADE -->
+    <div class="bg-yellow-500/10 border-b border-yellow-500/20 py-2 text-center">
+        <p class="text-yellow-400 text-sm font-semibold">
+            &#9888;&#65039; ATENCAO: Esta oferta e EXCLUSIVA desta pagina. Ao sair, voce perde esta condicao especial.
+        </p>
+    </div>
+
+    <!-- HERO -->
+    <section class="py-12 md:py-16">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <div class="inline-block bg-green-500/20 border border-green-500/30 rounded-full px-4 py-1 mb-6">
+                <span class="text-green-400 text-sm font-semibold">&#10003; Compra confirmada — Acesso sendo liberado</span>
+            </div>
+
+            <h1 class="font-display text-3xl md:text-5xl font-extrabold leading-tight mb-4">
+                {{UPSELL_HEADLINE|Agora Descubra Como <span class="gradient-text">Acelerar Seus Resultados em [X]x</span>}}
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+                {{UPSELL_SUB_HEADLINE|Uma oportunidade exclusiva para quem acabou de entrar no [PRODUTO PRINCIPAL]}}
+            </p>
+
+            <!-- VIDEO UPSELL -->
+            <div class="max-w-2xl mx-auto mb-8">
+                <div class="video-container border-2 border-white/10 shadow-2xl">
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 cursor-pointer hover:bg-white/30 transition-colors">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <p class="text-white/60 text-sm">Assista antes de sair desta pagina</p>
+                        </div>
+                    </div>
+                    <!-- {{VIDEO_UPSELL_EMBED}} -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARATIVO -->
+    <section class="py-12 bg-slate-800/30">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="font-display text-2xl md:text-3xl font-extrabold text-center mb-8">
+                A Diferenca Nos <span class="gradient-text">Resultados</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Sem Upsell -->
+                <div class="card-dark p-6 border-gray-600/50">
+                    <div class="text-center mb-4">
+                        <span class="text-gray-400 text-sm uppercase tracking-wide">Sem o {{NOME_UPSELL}}</span>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><span class="text-gray-500 mt-0.5">&#10060;</span><span class="text-gray-400">{{SEM_UPSELL_1|Resultado em [tempo longo]}}</span></li>
+                        <li class="flex items-start gap-3"><span class="text-gray-500 mt-0.5">&#10060;</span><span class="text-gray-400">{{SEM_UPSELL_2|Sem acompanhamento personalizado}}</span></li>
+                        <li class="flex items-start gap-3"><span class="text-gray-500 mt-0.5">&#10060;</span><span class="text-gray-400">{{SEM_UPSELL_3|Sem ferramentas avancadas}}</span></li>
+                        <li class="flex items-start gap-3"><span class="text-gray-500 mt-0.5">&#10060;</span><span class="text-gray-400">{{SEM_UPSELL_4|Processo mais demorado}}</span></li>
+                    </ul>
+                </div>
+                <!-- Com Upsell -->
+                <div class="card-dark p-6 border-green-500/50 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">RECOMENDADO</div>
+                    <div class="text-center mb-4">
+                        <span class="text-green-400 text-sm uppercase tracking-wide font-semibold">Com o {{NOME_UPSELL}}</span>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3"><span class="text-green-400 mt-0.5">&#10003;</span><span class="text-white">{{COM_UPSELL_1|Resultado em [tempo curto] — [X]x mais rapido}}</span></li>
+                        <li class="flex items-start gap-3"><span class="text-green-400 mt-0.5">&#10003;</span><span class="text-white">{{COM_UPSELL_2|Acompanhamento personalizado}}</span></li>
+                        <li class="flex items-start gap-3"><span class="text-green-400 mt-0.5">&#10003;</span><span class="text-white">{{COM_UPSELL_3|Ferramentas avancadas inclusas}}</span></li>
+                        <li class="flex items-start gap-3"><span class="text-green-400 mt-0.5">&#10003;</span><span class="text-white">{{COM_UPSELL_4|Processo acelerado e simplificado}}</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE STACK -->
+    <section class="py-12">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="font-display text-2xl md:text-3xl font-extrabold text-center mb-8">
+                Tudo Que Voce Recebe No <span class="gradient-text">{{NOME_UPSELL}}</span>
+            </h2>
+            <div class="space-y-3 mb-8">
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400">&#10003;</span>
+                        <span>{{USTACK_1_NOME|Componente Principal do Upsell}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{USTACK_1_VALOR|497}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400">&#10003;</span>
+                        <span>{{USTACK_2_NOME|Componente 2}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{USTACK_2_VALOR|297}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400">&#10003;</span>
+                        <span>{{USTACK_3_NOME|Componente 3}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{USTACK_3_VALOR|197}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between border-yellow-500/30">
+                    <div class="flex items-center gap-3">
+                        <span class="text-yellow-400">&#127873;</span>
+                        <span class="text-yellow-400 font-semibold">{{USTACK_BONUS|Bonus Exclusivo desta Pagina}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{USTACK_BONUS_VALOR|397}}</span>
+                </div>
+            </div>
+
+            <!-- Preco -->
+            <div class="card-dark p-8 text-center border-2 border-primary-500/50">
+                <p class="text-gray-400 mb-1">De <span class="line-through">R$ {{UPSELL_PRECO_DE|1.388}}</span></p>
+                <p class="text-5xl md:text-6xl font-extrabold text-green-400 mb-2">R$ {{UPSELL_PRECO|297}}</p>
+                <p class="text-gray-400 mb-6">ou {{UPSELL_PARCELAS|6}}x de R$ {{UPSELL_PARCELA|52,08}}</p>
+
+                <a href="{{UPSELL_CHECKOUT_URL|#}}" class="cta-button inline-block w-full max-w-md px-10 py-5 rounded-full text-white font-extrabold text-lg uppercase tracking-wide animate-glow transition-all duration-300 mb-3">
+                    SIM! QUERO ACELERAR MEUS RESULTADOS
+                </a>
+
+                <div class="flex items-center justify-center gap-4 text-xs text-gray-400 mb-6">
+                    <span>&#128274; Compra segura</span>
+                    <span>&#9989; 1 clique</span>
+                    <span>&#128179; Ate {{UPSELL_PARCELAS|6}}x</span>
+                </div>
+
+                <!-- Garantia mini -->
+                <div class="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg px-4 py-2">
+                    <span class="text-2xl">&#128737;&#65039;</span>
+                    <span class="text-yellow-400 text-sm font-semibold">Garantia de {{GARANTIA_DIAS|30}} dias — Risco Zero</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS UPSELL -->
+    <section class="py-12 bg-slate-800/30">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="font-display text-2xl md:text-3xl font-extrabold text-center mb-8">
+                Quem Usou o {{NOME_UPSELL}} <span class="gradient-text">Recomenda</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card-dark p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-primary-500/30 flex items-center justify-center font-bold">{{UDEPO_1_INICIAL|R}}</div>
+                        <div>
+                            <p class="font-bold text-sm">{{UDEPO_1_NOME|Ricardo Mendes}}</p>
+                            <p class="text-gray-400 text-xs">{{UDEPO_1_CONTEXTO|Usou Principal + Upsell}}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm">"{{UDEPO_1_TEXTO|Depoimento sobre como o upsell acelerou os resultados.}}"</p>
+                </div>
+                <div class="card-dark p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-purple-500/30 flex items-center justify-center font-bold">{{UDEPO_2_INICIAL|C}}</div>
+                        <div>
+                            <p class="font-bold text-sm">{{UDEPO_2_NOME|Camila Ferreira}}</p>
+                            <p class="text-gray-400 text-xs">{{UDEPO_2_CONTEXTO|Usou Principal + Upsell}}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm">"{{UDEPO_2_TEXTO|Depoimento focado na diferenca com e sem upsell.}}"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-16">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <h2 class="font-display text-2xl md:text-3xl font-extrabold mb-4">
+                Voce Ja Deu o Primeiro Passo.
+                <span class="gradient-text">Agora Acelere.</span>
+            </h2>
+            <p class="text-gray-300 mb-8">
+                Esta oferta existe APENAS aqui, APENAS agora. Ao sair, o preco volta ao normal.
+            </p>
+
+            <a href="{{UPSELL_CHECKOUT_URL|#}}" class="cta-button inline-block w-full max-w-md px-10 py-5 rounded-full text-white font-extrabold text-lg uppercase tracking-wide animate-glow transition-all duration-300 mb-6">
+                SIM! QUERO O {{NOME_UPSELL}} COM DESCONTO
+            </a>
+
+            <!-- Link de recusa -->
+            <p class="mt-4">
+                <a href="{{OBRIGADO_URL|obrigado.html}}" class="text-gray-500 text-sm underline hover:text-gray-400 transition-colors">
+                    Nao, obrigado. Quero seguir apenas com o {{NOME_PRODUTO_PRINCIPAL}}.
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-6 border-t border-white/10 text-center">
+        <p class="text-gray-500 text-xs">
+            {{RAZAO_SOCIAL}} — CNPJ: {{CNPJ}} |
+            <a href="{{LINK_TERMOS|#}}" class="underline hover:text-gray-400">Termos</a> |
+            <a href="{{LINK_PRIVACIDADE|#}}" class="underline hover:text-gray-400">Privacidade</a>
+        </p>
+    </footer>
+
+    <!-- PIXELS -->
+    <!-- {{FACEBOOK_PIXEL}} -->
+    <!-- {{GOOGLE_ANALYTICS}} -->
+</body>
+</html>

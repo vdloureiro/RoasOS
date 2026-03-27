@@ -1,0 +1,148 @@
+<!--
+  RoasOS — Tailwind CSS Config Snippet
+  Cole este bloco no <head> de qualquer pagina para aplicar o tema padrao do projeto.
+  Requer: <script src="https://cdn.tailwindcss.com"></script> ANTES deste bloco.
+-->
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                /* === CORES DO PROJETO === */
+                colors: {
+                    // Primaria — cor principal da marca
+                    primary: {
+                        50:  '{{COR_PRIMARY_50|#f0f9ff}}',
+                        100: '{{COR_PRIMARY_100|#e0f2fe}}',
+                        200: '{{COR_PRIMARY_200|#bae6fd}}',
+                        300: '{{COR_PRIMARY_300|#7dd3fc}}',
+                        400: '{{COR_PRIMARY_400|#38bdf8}}',
+                        500: '{{COR_PRIMARY_500|#3b82f6}}',
+                        600: '{{COR_PRIMARY_600|#2563eb}}',
+                        700: '{{COR_PRIMARY_700|#1d4ed8}}',
+                        800: '{{COR_PRIMARY_800|#1e40af}}',
+                        900: '{{COR_PRIMARY_900|#1e3a8a}}',
+                    },
+                    // Secundaria — cor de apoio
+                    secondary: {
+                        400: '{{COR_SECONDARY_400|#a78bfa}}',
+                        500: '{{COR_SECONDARY_500|#8b5cf6}}',
+                        600: '{{COR_SECONDARY_600|#7c3aed}}',
+                    },
+                    // Destaque — cor de elementos de destaque (badges, alertas)
+                    accent: {
+                        400: '{{COR_ACCENT_400|#fbbf24}}',
+                        500: '{{COR_ACCENT_500|#f59e0b}}',
+                        600: '{{COR_ACCENT_600|#d97706}}',
+                    },
+                    // CTA — cor dos botoes de acao
+                    cta: {
+                        DEFAULT: '{{COR_CTA|#22c55e}}',
+                        hover: '{{COR_CTA_HOVER|#16a34a}}',
+                        light: '{{COR_CTA_LIGHT|#4ade80}}',
+                    },
+                    // Surface — fundos de cards e containers
+                    surface: {
+                        DEFAULT: '{{COR_SURFACE|#1e293b}}',
+                        light: '{{COR_SURFACE_LIGHT|#334155}}',
+                        dark: '{{COR_SURFACE_DARK|#0f172a}}',
+                    },
+                },
+                /* === TIPOGRAFIA === */
+                fontFamily: {
+                    sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+                },
+                fontSize: {
+                    'hero': ['3.5rem', { lineHeight: '1.1', fontWeight: '800' }],
+                    'hero-sm': ['2rem', { lineHeight: '1.2', fontWeight: '800' }],
+                    'section': ['2.25rem', { lineHeight: '1.2', fontWeight: '700' }],
+                    'section-sm': ['1.5rem', { lineHeight: '1.3', fontWeight: '700' }],
+                },
+                /* === ANIMACOES === */
+                animation: {
+                    'fade-in': 'fadeIn 0.6s ease-out forwards',
+                    'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    'fade-in-down': 'fadeInDown 0.6s ease-out forwards',
+                    'slide-up': 'slideUp 0.6s ease-out forwards',
+                    'slide-down': 'slideDown 0.6s ease-out forwards',
+                    'slide-left': 'slideLeft 0.6s ease-out forwards',
+                    'slide-right': 'slideRight 0.6s ease-out forwards',
+                    'scale-in': 'scaleIn 0.4s ease-out forwards',
+                    'bounce-subtle': 'bounce 2s infinite',
+                    'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    'glow': 'glow 2s ease-in-out infinite alternate',
+                    'glow-strong': 'glowStrong 2s ease-in-out infinite alternate',
+                    'shake': 'shake 0.5s ease-in-out',
+                    'float': 'float 3s ease-in-out infinite',
+                    'spin-slow': 'spin 8s linear infinite',
+                },
+                keyframes: {
+                    fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                    fadeInUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                    fadeInDown: { '0%': { opacity: '0', transform: 'translateY(-20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                    slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                    slideDown: { '0%': { opacity: '0', transform: 'translateY(-30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                    slideLeft: { '0%': { opacity: '0', transform: 'translateX(30px)' }, '100%': { opacity: '1', transform: 'translateX(0)' } },
+                    slideRight: { '0%': { opacity: '0', transform: 'translateX(-30px)' }, '100%': { opacity: '1', transform: 'translateX(0)' } },
+                    scaleIn: { '0%': { opacity: '0', transform: 'scale(0.9)' }, '100%': { opacity: '1', transform: 'scale(1)' } },
+                    glow: { '0%': { boxShadow: '0 0 5px rgba(34,197,94,0.4)' }, '100%': { boxShadow: '0 0 20px rgba(34,197,94,0.8)' } },
+                    glowStrong: { '0%': { boxShadow: '0 0 10px rgba(34,197,94,0.5), 0 0 30px rgba(34,197,94,0.2)' }, '100%': { boxShadow: '0 0 20px rgba(34,197,94,0.8), 0 0 60px rgba(34,197,94,0.4)' } },
+                    shake: { '0%,100%': { transform: 'translateX(0)' }, '25%': { transform: 'translateX(-5px)' }, '75%': { transform: 'translateX(5px)' } },
+                    float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+                },
+                /* === ESPACAMENTO E BORDER === */
+                borderRadius: {
+                    'xl': '12px',
+                    '2xl': '16px',
+                    '3xl': '24px',
+                },
+                boxShadow: {
+                    'card': '0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.2)',
+                    'card-hover': '0 10px 25px -5px rgba(0,0,0,0.4), 0 8px 10px -6px rgba(0,0,0,0.3)',
+                    'glow-primary': '0 0 20px rgba(59,130,246,0.4)',
+                    'glow-cta': '0 0 20px rgba(34,197,94,0.4)',
+                },
+                /* === BREAKPOINTS CUSTOMIZADOS === */
+                screens: {
+                    'xs': '475px',
+                },
+            }
+        }
+    }
+</script>
+
+<!--
+  PRESETS POR NICHO — Descomentar e substituir as cores conforme o nicho:
+
+  SAUDE/EMAGRECIMENTO:
+  primary-500: #10b981 (verde esmeralda)
+  secondary-500: #06b6d4 (ciano)
+  cta: #ef4444 (vermelho energetico)
+
+  FINANCAS/INVESTIMENTOS:
+  primary-500: #1d4ed8 (azul profissional)
+  secondary-500: #059669 (verde dinheiro)
+  cta: #f59e0b (dourado)
+
+  EDUCACAO/CURSOS:
+  primary-500: #7c3aed (roxo conhecimento)
+  secondary-500: #2563eb (azul confianca)
+  cta: #22c55e (verde acao)
+
+  BELEZA/ESTETICA:
+  primary-500: #ec4899 (rosa elegante)
+  secondary-500: #a855f7 (lilás)
+  cta: #f43f5e (rosa vibrante)
+
+  MARKETING/NEGOCIOS:
+  primary-500: #f97316 (laranja energia)
+  secondary-500: #3b82f6 (azul estrategia)
+  cta: #22c55e (verde conversao)
+
+  RELACIONAMENTOS:
+  primary-500: #e11d48 (vermelho paixao)
+  secondary-500: #f472b6 (rosa)
+  cta: #dc2626 (vermelho CTA)
+-->

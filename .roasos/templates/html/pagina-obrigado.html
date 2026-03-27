@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabens! Compra Confirmada — {{NOME_PRODUTO}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 500: '{{COR_PRIMARIA|#3b82f6}}' },
+                        cta: { DEFAULT: '{{COR_CTA|#22c55e}}' },
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0f172a; color: #f1f5f9; }
+        .gradient-text { background: linear-gradient(135deg, {{COR_PRIMARIA|#3b82f6}}, {{COR_SECUNDARIA|#8b5cf6}}); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-dark { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; }
+        .confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+        .confetti-piece { position: absolute; width: 10px; height: 10px; animation: fall linear forwards; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+    <!-- CONFETTI ANIMATION -->
+    <div class="confetti" id="confetti"></div>
+
+    <!-- BARRA DE SUCESSO -->
+    <div class="bg-gradient-to-r from-green-600 to-emerald-500 py-3 text-center">
+        <p class="text-white font-bold text-sm md:text-base">
+            &#10003; COMPRA CONFIRMADA COM SUCESSO! Seu acesso esta sendo liberado.
+        </p>
+    </div>
+
+    <!-- CONTEUDO PRINCIPAL -->
+    <section class="py-12 md:py-20">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+
+            <!-- Icone de Sucesso -->
+            <div class="w-24 h-24 bg-green-500/20 border-2 border-green-500/50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+
+            <h1 class="font-display text-3xl md:text-5xl font-extrabold mb-4">
+                &#127881; Parabens, <span class="gradient-text">{{NOME_COMPRADOR|Aluno(a)}}</span>!
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-8 max-w-xl mx-auto">
+                Voce acaba de tomar uma decisao que vai transformar sua vida. Bem-vindo(a) ao {{NOME_PRODUTO}}!
+            </p>
+
+            <!-- Resumo da Compra -->
+            <div class="card-dark p-6 mb-8 text-left">
+                <h3 class="font-bold text-lg mb-4 text-center">Resumo da Sua Compra</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                        <span class="text-gray-300">{{NOME_PRODUTO}}</span>
+                        <span class="text-green-400 font-semibold">&#10003; Confirmado</span>
+                    </div>
+                    <!-- Mostrar upsell apenas se foi comprado -->
+                    <!-- {{UPSELL_CONFIRMADO}}
+                    <div class="flex justify-between items-center py-2 border-b border-white/5">
+                        <span class="text-gray-300">{{NOME_UPSELL}}</span>
+                        <span class="text-green-400 font-semibold">&#10003; Confirmado</span>
+                    </div>
+                    -->
+                    <div class="flex justify-between items-center py-2">
+                        <span class="text-gray-400">Status</span>
+                        <span class="bg-green-500/20 text-green-400 text-sm font-semibold px-3 py-1 rounded-full">Pagamento Aprovado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROXIMOS PASSOS -->
+    <section class="py-12 bg-slate-800/30">
+        <div class="max-w-2xl mx-auto px-4">
+            <h2 class="font-display text-2xl md:text-3xl font-extrabold text-center mb-8">
+                Proximos <span class="gradient-text">Passos</span>
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Passo 1 -->
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-primary-500/20 border border-primary-500/30 rounded-full flex items-center justify-center text-primary-500 font-bold">1</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Verifique Seu E-mail</h3>
+                        <p class="text-gray-400 text-sm">Em ate {{TEMPO_EMAIL|5 minutos}}, voce recebera um e-mail de <strong class="text-white">{{EMAIL_REMETENTE|contato@exemplo.com}}</strong> com seus dados de acesso. Verifique tambem a pasta de spam/promocoes.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-primary-500/20 border border-primary-500/30 rounded-full flex items-center justify-center text-primary-500 font-bold">2</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Acesse a Plataforma</h3>
+                        <p class="text-gray-400 text-sm">Clique no botao abaixo para acessar sua area de membros e comecar o {{NOME_PRODUTO}} imediatamente.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-primary-500/20 border border-primary-500/30 rounded-full flex items-center justify-center text-primary-500 font-bold">3</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Comece Pelo Modulo 1</h3>
+                        <p class="text-gray-400 text-sm">Assista a primeira aula e siga o passo a passo na ordem. O metodo foi criado para gerar resultados progressivos.</p>
+                    </div>
+                </div>
+
+                <!-- Passo 4 -->
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-10 h-10 bg-primary-500/20 border border-primary-500/30 rounded-full flex items-center justify-center text-primary-500 font-bold">4</div>
+                    <div>
+                        <h3 class="font-bold mb-1">Entre na Comunidade</h3>
+                        <p class="text-gray-400 text-sm">{{COMUNIDADE_TEXTO|Acesse o grupo exclusivo de alunos para tirar duvidas, compartilhar resultados e fazer networking.}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTAO DE ACESSO -->
+    <section class="py-12">
+        <div class="max-w-lg mx-auto px-4 text-center">
+            <a href="{{LINK_AREA_MEMBROS|#}}" class="inline-block w-full px-10 py-5 rounded-full text-white font-extrabold text-lg uppercase tracking-wide transition-all duration-300 mb-4" style="background: linear-gradient(135deg, {{COR_CTA|#22c55e}}, #16a34a);">
+                ACESSAR MINHA AREA DE MEMBROS
+            </a>
+            <p class="text-gray-400 text-sm">Voce tambem recebera o link por e-mail</p>
+        </div>
+    </section>
+
+    <!-- INFORMACOES DE SUPORTE -->
+    <section class="py-12 bg-slate-800/30">
+        <div class="max-w-2xl mx-auto px-4">
+            <div class="card-dark p-6 text-center">
+                <h3 class="font-bold text-lg mb-4">Precisa de Ajuda?</h3>
+                <p class="text-gray-400 text-sm mb-4">Nossa equipe de suporte esta pronta para te ajudar.</p>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="text-center">
+                        <span class="text-2xl block mb-2">&#128231;</span>
+                        <p class="text-sm font-semibold">E-mail</p>
+                        <a href="mailto:{{EMAIL_SUPORTE|suporte@exemplo.com}}" class="text-primary-500 text-sm hover:underline">{{EMAIL_SUPORTE|suporte@exemplo.com}}</a>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-2xl block mb-2">&#128172;</span>
+                        <p class="text-sm font-semibold">WhatsApp</p>
+                        <a href="https://wa.me/{{WHATSAPP_SUPORTE|5511999999999}}" class="text-primary-500 text-sm hover:underline">Clique aqui</a>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-2xl block mb-2">&#9200;</span>
+                        <p class="text-sm font-semibold">Horario</p>
+                        <p class="text-gray-400 text-sm">{{HORARIO_SUPORTE|Seg-Sex, 9h-18h}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-6 border-t border-white/10 text-center">
+        <p class="text-gray-500 text-xs">
+            {{RAZAO_SOCIAL}} — CNPJ: {{CNPJ}} |
+            <a href="{{LINK_TERMOS|#}}" class="underline hover:text-gray-400">Termos</a> |
+            <a href="{{LINK_PRIVACIDADE|#}}" class="underline hover:text-gray-400">Privacidade</a>
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT - CONFETTI -->
+    <script>
+        function createConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+            for (let i = 0; i < 80; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                piece.style.animationDelay = Math.random() * 2 + 's';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                piece.style.width = (Math.random() * 8 + 5) + 'px';
+                piece.style.height = (Math.random() * 8 + 5) + 'px';
+                container.appendChild(piece);
+            }
+            setTimeout(() => { container.innerHTML = ''; }, 6000);
+        }
+        createConfetti();
+    </script>
+
+    <!-- PIXEL DE CONVERSAO -->
+    <!-- {{FACEBOOK_PIXEL_PURCHASE}} -->
+    <!-- {{GOOGLE_ADS_CONVERSION}} -->
+</body>
+</html>

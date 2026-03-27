@@ -1,0 +1,376 @@
+/*
+ * RoasOS — Biblioteca de Animacoes
+ * Classes utilitarias para animacoes em paginas de vendas
+ * Uso: adicione a classe ao elemento HTML
+ */
+
+/* === FADE IN === */
+.anim-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+.anim-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+.anim-fade-in-down {
+    animation: fadeInDown 0.6s ease-out forwards;
+}
+.anim-fade-in-left {
+    animation: fadeInLeft 0.6s ease-out forwards;
+}
+.anim-fade-in-right {
+    animation: fadeInRight 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+    0% { opacity: 0; transform: translateX(-30px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+    0% { opacity: 0; transform: translateX(30px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* === SLIDE === */
+.anim-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+}
+.anim-slide-down {
+    animation: slideDown 0.6s ease-out forwards;
+}
+.anim-slide-left {
+    animation: slideLeft 0.6s ease-out forwards;
+}
+.anim-slide-right {
+    animation: slideRight 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideDown {
+    0% { transform: translateY(-100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideLeft {
+    0% { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideRight {
+    0% { transform: translateX(-100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* === SCALE === */
+.anim-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+}
+.anim-scale-up {
+    animation: scaleUp 0.5s ease-out forwards;
+}
+.anim-scale-bounce {
+    animation: scaleBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+@keyframes scaleUp {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+@keyframes scaleBounce {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* === PULSE === */
+.anim-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.anim-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.anim-pulse-fast {
+    animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.anim-pulse-scale {
+    animation: pulseScale 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+@keyframes pulseScale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* === BOUNCE === */
+.anim-bounce {
+    animation: bounce 1s ease infinite;
+}
+.anim-bounce-subtle {
+    animation: bounceSubtle 2s ease infinite;
+}
+.anim-bounce-in {
+    animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+@keyframes bounceSubtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* === SHAKE === */
+.anim-shake {
+    animation: shake 0.5s ease-in-out;
+}
+.anim-shake-slow {
+    animation: shakeSlow 0.8s ease-in-out;
+}
+.anim-shake-infinite {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+@keyframes shakeSlow {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-4px); }
+}
+
+/* === GLOW === */
+.anim-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+}
+.anim-glow-strong {
+    animation: glowStrong 2s ease-in-out infinite alternate;
+}
+.anim-glow-cta {
+    animation: glowCta 2s ease-in-out infinite alternate;
+}
+.anim-glow-primary {
+    animation: glowPrimary 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(34, 197, 94, 0.3); }
+    100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.7); }
+}
+@keyframes glowStrong {
+    0% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.4), 0 0 30px rgba(34, 197, 94, 0.1); }
+    100% { box-shadow: 0 0 25px rgba(34, 197, 94, 0.8), 0 0 60px rgba(34, 197, 94, 0.3); }
+}
+@keyframes glowCta {
+    0% { box-shadow: 0 0 5px var(--cor-cta-glow, rgba(34,197,94,0.3)); }
+    100% { box-shadow: 0 0 25px var(--cor-cta-glow, rgba(34,197,94,0.7)); }
+}
+@keyframes glowPrimary {
+    0% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.3); }
+    100% { box-shadow: 0 0 25px rgba(59, 130, 246, 0.7); }
+}
+
+/* === FLOAT === */
+.anim-float {
+    animation: float 3s ease-in-out infinite;
+}
+.anim-float-slow {
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* === ROTATE === */
+.anim-spin-slow {
+    animation: spin 8s linear infinite;
+}
+.anim-spin {
+    animation: spin 1s linear infinite;
+}
+.anim-wiggle {
+    animation: wiggle 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(3deg); }
+    75% { transform: rotate(-3deg); }
+}
+
+/* === ESPECIAIS PARA PAGINAS DE VENDAS === */
+
+/* Typing / Maquina de escrever */
+.anim-typing {
+    overflow: hidden;
+    border-right: 3px solid var(--cor-primaria, #3b82f6);
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--cor-primaria, #3b82f6); }
+}
+
+/* Countdown pulse */
+.anim-countdown-pulse {
+    animation: countdownPulse 1s ease-in-out infinite;
+}
+@keyframes countdownPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Attention seeker */
+.anim-attention {
+    animation: attention 1.5s ease-in-out infinite;
+}
+@keyframes attention {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.1); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+}
+
+/* Number counter (uso com JS) */
+.anim-counter {
+    animation: counterFadeIn 0.3s ease-out;
+}
+@keyframes counterFadeIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* === DELAYS === */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+.delay-900 { animation-delay: 900ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* === DURACOES === */
+.duration-fast { animation-duration: 300ms; }
+.duration-normal { animation-duration: 600ms; }
+.duration-slow { animation-duration: 1000ms; }
+.duration-slower { animation-duration: 1500ms; }
+
+/* === SCROLL REVEAL (requer JS) === */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.scroll-reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.scroll-reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+.scroll-reveal-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.scroll-reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+.scroll-reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.scroll-reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* === HOVER EFFECTS === */
+.hover-lift {
+    transition: transform var(--transition-normal, 300ms) ease, box-shadow var(--transition-normal, 300ms) ease;
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+.hover-glow {
+    transition: box-shadow var(--transition-normal, 300ms) ease;
+}
+.hover-glow:hover {
+    box-shadow: 0 0 20px var(--cor-cta-glow, rgba(34,197,94,0.4));
+}
+.hover-scale {
+    transition: transform var(--transition-fast, 150ms) ease;
+}
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale {
+        opacity: 1;
+        transform: none;
+    }
+}

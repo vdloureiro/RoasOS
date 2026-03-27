@@ -1,0 +1,382 @@
+/*
+ * RoasOS — Base CSS Foundation
+ * Sistema de design com custom properties, dark theme e presets por nicho
+ */
+
+/* === RESET & BOX MODEL === */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* === CUSTOM PROPERTIES — TEMA PADRAO (DARK) === */
+:root {
+    /* Cores primarias */
+    --cor-primaria: #3b82f6;
+    --cor-primaria-light: #60a5fa;
+    --cor-primaria-dark: #2563eb;
+    --cor-primaria-bg: rgba(59, 130, 246, 0.1);
+    --cor-primaria-border: rgba(59, 130, 246, 0.3);
+
+    /* Cores secundarias */
+    --cor-secundaria: #8b5cf6;
+    --cor-secundaria-light: #a78bfa;
+    --cor-secundaria-dark: #7c3aed;
+
+    /* Cores de destaque */
+    --cor-destaque: #f59e0b;
+    --cor-destaque-light: #fbbf24;
+
+    /* CTA */
+    --cor-cta: #22c55e;
+    --cor-cta-hover: #16a34a;
+    --cor-cta-light: #4ade80;
+    --cor-cta-glow: rgba(34, 197, 94, 0.4);
+
+    /* Superficies */
+    --cor-fundo: #0f172a;
+    --cor-fundo-alt: #020617;
+    --cor-superficie: #1e293b;
+    --cor-superficie-light: #334155;
+    --cor-superficie-hover: #3b4c63;
+
+    /* Texto */
+    --cor-texto: #f1f5f9;
+    --cor-texto-secundario: #94a3b8;
+    --cor-texto-terciario: #64748b;
+    --cor-texto-muted: #475569;
+
+    /* Bordas */
+    --cor-borda: rgba(255, 255, 255, 0.1);
+    --cor-borda-hover: rgba(255, 255, 255, 0.2);
+
+    /* Status */
+    --cor-sucesso: #22c55e;
+    --cor-erro: #ef4444;
+    --cor-aviso: #f59e0b;
+    --cor-info: #3b82f6;
+
+    /* Tipografia */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+    /* Espacamento */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+
+    /* Border radius */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --shadow-glow-cta: 0 0 20px var(--cor-cta-glow);
+    --shadow-glow-primary: 0 0 20px rgba(59, 130, 246, 0.4);
+
+    /* Transicoes */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    /* Z-index */
+    --z-dropdown: 10;
+    --z-sticky: 20;
+    --z-fixed: 30;
+    --z-modal-backdrop: 40;
+    --z-modal: 50;
+    --z-popover: 60;
+    --z-tooltip: 70;
+
+    /* Larguras maximas */
+    --max-width-sm: 640px;
+    --max-width-md: 768px;
+    --max-width-lg: 1024px;
+    --max-width-xl: 1200px;
+    --max-width-content: 720px;
+}
+
+/* === BASE === */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* === TIPOGRAFIA === */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cor-texto);
+}
+
+h1 { font-size: 2.5rem; font-weight: 800; }
+h2 { font-size: 2rem; font-weight: 700; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+    color: var(--cor-texto-secundario);
+    line-height: 1.7;
+}
+
+a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+a:hover {
+    color: var(--cor-primaria-light);
+}
+
+strong {
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+/* === UTILIDADES === */
+.gradient-text {
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-bg {
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+}
+
+.gradient-bg-hero {
+    background: linear-gradient(180deg, var(--cor-fundo) 0%, var(--cor-superficie) 50%, var(--cor-fundo) 100%);
+}
+
+/* === CARDS === */
+.card {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-normal);
+}
+.card:hover {
+    border-color: var(--cor-borda-hover);
+    box-shadow: var(--shadow-lg);
+}
+.card-elevated {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* === BOTOES === */
+.btn-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--cor-cta), var(--cor-cta-hover));
+    color: white;
+    font-weight: 800;
+    padding: var(--spacing-md) var(--spacing-2xl);
+    border-radius: var(--radius-full);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all var(--transition-normal);
+    text-align: center;
+}
+.btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-cta);
+    color: white;
+}
+.btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--cor-primaria);
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-2xl);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--cor-primaria);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+.btn-secondary:hover {
+    background: var(--cor-primaria-bg);
+}
+
+/* === VIDEO === */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--cor-borda);
+    box-shadow: var(--shadow-xl);
+}
+.video-wrapper iframe,
+.video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* === BADGES === */
+.badge {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.badge-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--cor-sucesso);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.badge-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--cor-aviso);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.badge-primary {
+    background: var(--cor-primaria-bg);
+    color: var(--cor-primaria-light);
+    border: 1px solid var(--cor-primaria-border);
+}
+
+/* === SEPARADORES === */
+.divider {
+    height: 1px;
+    background: var(--cor-borda);
+    margin: var(--spacing-2xl) 0;
+}
+
+/* === SCROLLBAR CUSTOMIZADA === */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cor-fundo); }
+::-webkit-scrollbar-thumb { background: var(--cor-superficie-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cor-superficie-hover); }
+
+/* === SELECAO DE TEXTO === */
+::selection {
+    background: var(--cor-primaria);
+    color: white;
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 768px) {
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+    :root {
+        --spacing-lg: 1rem;
+        --spacing-xl: 1.5rem;
+        --spacing-2xl: 2rem;
+        --spacing-3xl: 2.5rem;
+    }
+}
+
+/* ================================================================
+   PRESETS POR NICHO
+   Para ativar, substitua as variaveis em :root
+   ================================================================ */
+
+/* --- SAUDE / EMAGRECIMENTO --- */
+/*
+:root {
+    --cor-primaria: #10b981;
+    --cor-primaria-light: #34d399;
+    --cor-primaria-dark: #059669;
+    --cor-secundaria: #06b6d4;
+    --cor-cta: #ef4444;
+    --cor-cta-hover: #dc2626;
+    --cor-cta-glow: rgba(239, 68, 68, 0.4);
+}
+*/
+
+/* --- FINANCAS / INVESTIMENTOS --- */
+/*
+:root {
+    --cor-primaria: #1d4ed8;
+    --cor-primaria-light: #3b82f6;
+    --cor-secundaria: #059669;
+    --cor-destaque: #fbbf24;
+    --cor-cta: #f59e0b;
+    --cor-cta-hover: #d97706;
+    --cor-cta-glow: rgba(245, 158, 11, 0.4);
+}
+*/
+
+/* --- EDUCACAO / CURSOS --- */
+/*
+:root {
+    --cor-primaria: #7c3aed;
+    --cor-primaria-light: #a78bfa;
+    --cor-secundaria: #2563eb;
+    --cor-cta: #22c55e;
+    --cor-cta-hover: #16a34a;
+}
+*/
+
+/* --- BELEZA / ESTETICA --- */
+/*
+:root {
+    --cor-primaria: #ec4899;
+    --cor-primaria-light: #f472b6;
+    --cor-secundaria: #a855f7;
+    --cor-cta: #f43f5e;
+    --cor-cta-hover: #e11d48;
+    --cor-cta-glow: rgba(244, 63, 94, 0.4);
+}
+*/
+
+/* --- MARKETING / NEGOCIOS --- */
+/*
+:root {
+    --cor-primaria: #f97316;
+    --cor-primaria-light: #fb923c;
+    --cor-secundaria: #3b82f6;
+    --cor-cta: #22c55e;
+    --cor-cta-hover: #16a34a;
+}
+*/
+
+/* --- RELACIONAMENTOS --- */
+/*
+:root {
+    --cor-primaria: #e11d48;
+    --cor-primaria-light: #fb7185;
+    --cor-secundaria: #f472b6;
+    --cor-cta: #dc2626;
+    --cor-cta-hover: #b91c1c;
+    --cor-cta-glow: rgba(220, 38, 38, 0.4);
+}
+*/

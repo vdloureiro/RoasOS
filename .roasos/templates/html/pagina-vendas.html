@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{NOME_PRODUTO}} — {{HEADLINE_PRINCIPAL}}</title>
+    <meta name="description" content="{{META_DESCRIPTION}}">
+    <meta property="og:title" content="{{NOME_PRODUTO}}">
+    <meta property="og:description" content="{{META_DESCRIPTION}}">
+    <meta property="og:image" content="{{OG_IMAGE_URL}}">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/x-icon" href="{{FAVICON_URL}}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '{{COR_PRIMARIA|#3b82f6}}', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a' },
+                        accent: { 400: '{{COR_DESTAQUE|#f59e0b}}', 500: '#f59e0b', 600: '#d97706' },
+                        cta: { DEFAULT: '{{COR_CTA|#22c55e}}', hover: '#16a34a' },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-subtle': 'bounce 2s infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'shake': 'shake 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        glow: { '0%': { boxShadow: '0 0 5px rgba(34,197,94,0.4)' }, '100%': { boxShadow: '0 0 20px rgba(34,197,94,0.8)' } },
+                        shake: { '0%,100%': { transform: 'translateX(0)' }, '25%': { transform: 'translateX(-5px)' }, '75%': { transform: 'translateX(5px)' } },
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-primaria: {{COR_PRIMARIA|#3b82f6}};
+            --cor-secundaria: {{COR_SECUNDARIA|#8b5cf6}};
+            --cor-cta: {{COR_CTA|#22c55e}};
+            --cor-destaque: {{COR_DESTAQUE|#f59e0b}};
+            --cor-fundo: #0f172a;
+            --cor-superficie: #1e293b;
+            --cor-texto: #f1f5f9;
+        }
+        body { background-color: var(--cor-fundo); color: var(--cor-texto); }
+        .gradient-text { background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .bg-gradient-hero { background: linear-gradient(180deg, rgba(15,23,42,1) 0%, rgba(30,41,59,1) 50%, rgba(15,23,42,1) 100%); }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
+        .video-container iframe, .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .cta-button { background: linear-gradient(135deg, var(--cor-cta), #16a34a); transition: all 0.3s ease; }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(34,197,94,0.4); }
+        .card-dark { background: var(--cor-superficie); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; }
+        .testimonial-card { background: linear-gradient(135deg, rgba(30,41,59,0.8), rgba(30,41,59,0.4)); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .guarantee-badge { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+        .sticky-header { backdrop-filter: blur(20px); background: rgba(15,23,42,0.9); }
+        .countdown-digit { background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria)); }
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) {
+            .hero-headline { font-size: 1.75rem !important; line-height: 1.2 !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- STICKY HEADER COM COUNTDOWN -->
+    <header id="stickyHeader" class="sticky-header fixed top-0 left-0 right-0 z-50 py-3 border-b border-white/10 transform -translate-y-full transition-transform duration-300">
+        <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-gray-300">Oferta expira em:</span>
+                <div class="flex gap-2" id="headerCountdown">
+                    <span class="countdown-digit px-2 py-1 rounded text-white font-bold text-sm" id="hHours">00</span>
+                    <span class="text-white">:</span>
+                    <span class="countdown-digit px-2 py-1 rounded text-white font-bold text-sm" id="hMinutes">00</span>
+                    <span class="text-white">:</span>
+                    <span class="countdown-digit px-2 py-1 rounded text-white font-bold text-sm" id="hSeconds">00</span>
+                </div>
+            </div>
+            <a href="#oferta" class="cta-button px-6 py-2 rounded-full text-white font-bold text-sm uppercase tracking-wide">
+                Quero Garantir Minha Vaga
+            </a>
+        </div>
+    </header>
+
+    <!-- BARRA DE URGÊNCIA -->
+    <div class="bg-gradient-to-r from-red-600 to-red-500 py-2 text-center">
+        <p class="text-white text-sm font-semibold animate-pulse-slow">
+            ⚠️ ATENÇÃO: Oferta por tempo limitado — {{ESCASSEZ_TEXTO|Apenas XX vagas restantes}}
+        </p>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="bg-gradient-hero py-12 md:py-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <!-- Pre-headline -->
+            <p class="text-primary-400 font-semibold text-sm md:text-base uppercase tracking-widest mb-4 animate-fade-in">
+                {{PRE_HEADLINE|Para [personas] que querem [resultado]}}
+            </p>
+
+            <!-- Headline Principal -->
+            <h1 class="hero-headline font-display text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-slide-up">
+                {{HEADLINE_PRINCIPAL|Como [Resultado Específico] em [Tempo]}}
+                <span class="gradient-text"> {{HEADLINE_DESTAQUE|Mesmo Que [Objeção]}}</span>
+            </h1>
+
+            <!-- Sub-headline -->
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-8 animate-fade-in" style="animation-delay: 0.3s">
+                {{SUB_HEADLINE|Descubra o método que já ajudou [número]+ [personas] a [resultado] sem [objeção]}}
+            </p>
+
+            <!-- VIDEO VSL -->
+            <div class="max-w-3xl mx-auto mb-8">
+                <div class="video-container shadow-2xl shadow-primary-500/20 border-2 border-white/10">
+                    <!-- Substituir pelo embed do vídeo -->
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 cursor-pointer hover:bg-white/30 transition-colors">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <p class="text-white/60 text-sm">Clique para assistir o vídeo</p>
+                        </div>
+                    </div>
+                    <!-- {{VIDEO_EMBED}} -->
+                </div>
+            </div>
+
+            <!-- CTA Principal -->
+            <a href="#oferta" class="cta-button inline-block px-10 py-5 rounded-full text-white font-extrabold text-lg md:text-xl uppercase tracking-wide animate-glow">
+                {{CTA_TEXTO|QUERO GARANTIR MINHA VAGA AGORA}}
+            </a>
+            <p class="text-gray-400 text-sm mt-3">
+                {{CTA_SUB|Acesso imediato • Garantia de [X] dias • Pagamento seguro}}
+            </p>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF BAR -->
+    <section class="bg-slate-800/50 py-6 border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <p class="text-2xl md:text-3xl font-extrabold gradient-text">{{NUMERO_ALUNOS|2.500+}}</p>
+                    <p class="text-gray-400 text-sm">{{LABEL_ALUNOS|Alunos}}</p>
+                </div>
+                <div>
+                    <p class="text-2xl md:text-3xl font-extrabold gradient-text">{{NOTA_SATISFACAO|4.9/5}}</p>
+                    <p class="text-gray-400 text-sm">Satisfação</p>
+                </div>
+                <div>
+                    <p class="text-2xl md:text-3xl font-extrabold gradient-text">{{NUMERO_RESULTADOS|97%}}</p>
+                    <p class="text-gray-400 text-sm">Taxa de sucesso</p>
+                </div>
+                <div>
+                    <p class="text-2xl md:text-3xl font-extrabold gradient-text">{{ANOS_EXPERIENCIA|5+}}</p>
+                    <p class="text-gray-400 text-sm">Anos de experiência</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="py-16 md:py-24" id="beneficios">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-4">
+                    O Que Você Vai <span class="gradient-text">Conquistar</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    {{BENEFICIOS_SUB|Veja como o [PRODUTO] vai transformar seus resultados}}
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Benefício 1 -->
+                <div class="card-dark p-6 hover:border-primary-500/50 transition-all duration-300 scroll-reveal">
+                    <div class="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">{{BENEFICIO_1_ICONE|🎯}}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{BENEFICIO_1_TITULO|Resultado Rápido}}</h3>
+                    <p class="text-gray-400">{{BENEFICIO_1_DESC|Descrição do benefício e como ele impacta a vida da persona.}}</p>
+                </div>
+                <!-- Benefício 2 -->
+                <div class="card-dark p-6 hover:border-primary-500/50 transition-all duration-300 scroll-reveal">
+                    <div class="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">{{BENEFICIO_2_ICONE|⚡}}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{BENEFICIO_2_TITULO|Método Comprovado}}</h3>
+                    <p class="text-gray-400">{{BENEFICIO_2_DESC|Descrição do benefício e como ele impacta a vida da persona.}}</p>
+                </div>
+                <!-- Benefício 3 -->
+                <div class="card-dark p-6 hover:border-primary-500/50 transition-all duration-300 scroll-reveal">
+                    <div class="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">{{BENEFICIO_3_ICONE|🚀}}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{BENEFICIO_3_TITULO|Suporte Completo}}</h3>
+                    <p class="text-gray-400">{{BENEFICIO_3_DESC|Descrição do benefício e como ele impacta a vida da persona.}}</p>
+                </div>
+                <!-- Benefício 4 -->
+                <div class="card-dark p-6 hover:border-primary-500/50 transition-all duration-300 scroll-reveal">
+                    <div class="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">{{BENEFICIO_4_ICONE|💡}}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{BENEFICIO_4_TITULO|Passo a Passo}}</h3>
+                    <p class="text-gray-400">{{BENEFICIO_4_DESC|Descrição do benefício.}}</p>
+                </div>
+                <!-- Benefício 5 -->
+                <div class="card-dark p-6 hover:border-primary-500/50 transition-all duration-300 scroll-reveal">
+                    <div class="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">{{BENEFICIO_5_ICONE|🏆}}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{BENEFICIO_5_TITULO|Resultados Comprovados}}</h3>
+                    <p class="text-gray-400">{{BENEFICIO_5_DESC|Descrição do benefício.}}</p>
+                </div>
+                <!-- Benefício 6 -->
+                <div class="card-dark p-6 hover:border-primary-500/50 transition-all duration-300 scroll-reveal">
+                    <div class="w-12 h-12 bg-primary-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <span class="text-2xl">{{BENEFICIO_6_ICONE|🔒}}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{BENEFICIO_6_TITULO|Garantia Total}}</h3>
+                    <p class="text-gray-400">{{BENEFICIO_6_DESC|Descrição do benefício.}}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-16 md:py-24 bg-slate-800/30" id="depoimentos">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-4">
+                    Resultados <span class="gradient-text">Reais</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Veja o que dizem nossos alunos que já aplicaram o método
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Depoimento 1 -->
+                <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-primary-500/30 flex items-center justify-center text-xl font-bold">{{DEPO_1_INICIAL|M}}</div>
+                        <div>
+                            <p class="font-bold">{{DEPO_1_NOME|Maria Silva}}</p>
+                            <p class="text-gray-400 text-sm">{{DEPO_1_CONTEXTO|Empreendedora}}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 mb-3">
+                        <span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"{{DEPO_1_TEXTO|Depoimento real do aluno com resultado específico.}}"</p>
+                    <div class="mt-4 bg-green-500/10 border border-green-500/20 rounded-lg px-3 py-2">
+                        <p class="text-green-400 text-sm font-semibold">{{DEPO_1_RESULTADO|Resultado: R$ X em Y dias}}</p>
+                    </div>
+                </div>
+                <!-- Depoimento 2 -->
+                <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/30 flex items-center justify-center text-xl font-bold">{{DEPO_2_INICIAL|J}}</div>
+                        <div>
+                            <p class="font-bold">{{DEPO_2_NOME|João Santos}}</p>
+                            <p class="text-gray-400 text-sm">{{DEPO_2_CONTEXTO|Profissional liberal}}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 mb-3">
+                        <span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"{{DEPO_2_TEXTO|Depoimento real do aluno.}}"</p>
+                    <div class="mt-4 bg-green-500/10 border border-green-500/20 rounded-lg px-3 py-2">
+                        <p class="text-green-400 text-sm font-semibold">{{DEPO_2_RESULTADO|Resultado: R$ X em Y dias}}</p>
+                    </div>
+                </div>
+                <!-- Depoimento 3 -->
+                <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/30 flex items-center justify-center text-xl font-bold">{{DEPO_3_INICIAL|A}}</div>
+                        <div>
+                            <p class="font-bold">{{DEPO_3_NOME|Ana Oliveira}}</p>
+                            <p class="text-gray-400 text-sm">{{DEPO_3_CONTEXTO|Iniciante}}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 mb-3">
+                        <span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span><span class="text-yellow-400">&#9733;</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"{{DEPO_3_TEXTO|Depoimento real.}}"</p>
+                    <div class="mt-4 bg-green-500/10 border border-green-500/20 rounded-lg px-3 py-2">
+                        <p class="text-green-400 text-sm font-semibold">{{DEPO_3_RESULTADO|Resultado: R$ X em Y dias}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE STACK / OFERTA -->
+    <section class="py-16 md:py-24" id="oferta">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-4">
+                    Tudo Que Você <span class="gradient-text">Recebe Hoje</span>
+                </h2>
+            </div>
+
+            <!-- Value Stack Items -->
+            <div class="space-y-4 mb-8 scroll-reveal">
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400 text-xl">&#10003;</span>
+                        <span>{{STACK_1_NOME|Produto Principal Completo}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{STACK_1_VALOR|997}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400 text-xl">&#10003;</span>
+                        <span>{{STACK_2_NOME|Módulo Bônus 1}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{STACK_2_VALOR|497}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400 text-xl">&#10003;</span>
+                        <span>{{STACK_3_NOME|Módulo Bônus 2}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{STACK_3_VALOR|397}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400 text-xl">&#10003;</span>
+                        <span>{{STACK_4_NOME|Templates e Ferramentas}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{STACK_4_VALOR|297}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="text-green-400 text-xl">&#10003;</span>
+                        <span>{{STACK_5_NOME|Comunidade Exclusiva}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{STACK_5_VALOR|197}}</span>
+                </div>
+                <div class="card-dark p-4 flex items-center justify-between border-accent-400/50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-yellow-400 text-xl">&#127873;</span>
+                        <span class="text-yellow-400 font-semibold">{{STACK_BONUS_NOME|Bônus Surpresa}}</span>
+                    </div>
+                    <span class="text-gray-400 line-through">R$ {{STACK_BONUS_VALOR|497}}</span>
+                </div>
+            </div>
+
+            <!-- Pricing Card -->
+            <div class="card-dark p-8 text-center border-2 border-primary-500/50 scroll-reveal">
+                <p class="text-gray-400 mb-2">Valor total: <span class="line-through">R$ {{VALOR_TOTAL|2.882}}</span></p>
+
+                <!-- Countdown -->
+                <div class="flex justify-center gap-3 mb-6">
+                    <div class="text-center">
+                        <div class="countdown-digit w-16 h-16 rounded-xl flex items-center justify-center text-2xl font-extrabold text-white" id="cHours">00</div>
+                        <span class="text-xs text-gray-400 mt-1 block">Horas</span>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-500 self-start mt-3">:</div>
+                    <div class="text-center">
+                        <div class="countdown-digit w-16 h-16 rounded-xl flex items-center justify-center text-2xl font-extrabold text-white" id="cMinutes">00</div>
+                        <span class="text-xs text-gray-400 mt-1 block">Minutos</span>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-500 self-start mt-3">:</div>
+                    <div class="text-center">
+                        <div class="countdown-digit w-16 h-16 rounded-xl flex items-center justify-center text-2xl font-extrabold text-white" id="cSeconds">00</div>
+                        <span class="text-xs text-gray-400 mt-1 block">Segundos</span>
+                    </div>
+                </div>
+
+                <p class="text-5xl md:text-6xl font-extrabold mb-2">
+                    <span class="text-lg text-gray-400 font-normal">por apenas</span><br>
+                    <span class="text-green-400">R$ {{PRECO|497}}</span>
+                </p>
+                <p class="text-gray-400 mb-6">ou {{PARCELAS|12}}x de R$ {{PARCELA_VALOR|49,08}} no cartao</p>
+
+                <a href="{{CHECKOUT_URL|#}}" class="cta-button inline-block w-full max-w-md px-10 py-5 rounded-full text-white font-extrabold text-lg md:text-xl uppercase tracking-wide animate-glow mb-4">
+                    {{CTA_OFERTA|QUERO COMECAR AGORA}}
+                </a>
+                <div class="flex items-center justify-center gap-4 text-sm text-gray-400">
+                    <span>&#128274; Compra segura</span>
+                    <span>&#128179; PIX com desconto</span>
+                    <span>&#128179; Ate {{PARCELAS|12}}x</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GARANTIA -->
+    <section class="py-16 md:py-24 bg-slate-800/30" id="garantia">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="card-dark p-8 md:p-12 text-center scroll-reveal border-yellow-500/30">
+                <div class="guarantee-badge w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <div class="text-center">
+                        <p class="text-3xl font-extrabold text-slate-900">{{GARANTIA_DIAS|30}}</p>
+                        <p class="text-xs font-bold text-slate-900 uppercase">Dias</p>
+                    </div>
+                </div>
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-4">
+                    Garantia <span class="text-yellow-400">Incondicional</span>
+                </h2>
+                <p class="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">
+                    {{GARANTIA_TEXTO|Se por QUALQUER motivo voce sentir que o [PRODUTO] nao e para voce, basta enviar um e-mail dentro de [X] dias e devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia. O risco e TODO nosso.}}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="py-16 md:py-24" id="faq">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-4">
+                    Perguntas <span class="gradient-text">Frequentes</span>
+                </h2>
+            </div>
+            <div class="space-y-3" id="faqContainer">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item card-dark overflow-hidden scroll-reveal">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between" onclick="toggleFaq(this)">
+                        <span class="font-semibold pr-4">{{FAQ_1_PERGUNTA|Para quem e o [PRODUTO]?}}</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-5 pb-5 text-gray-400">{{FAQ_1_RESPOSTA|Resposta detalhada da pergunta.}}</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item card-dark overflow-hidden scroll-reveal">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between" onclick="toggleFaq(this)">
+                        <span class="font-semibold pr-4">{{FAQ_2_PERGUNTA|Como funciona a garantia?}}</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-5 pb-5 text-gray-400">{{FAQ_2_RESPOSTA|Resposta detalhada.}}</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item card-dark overflow-hidden scroll-reveal">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between" onclick="toggleFaq(this)">
+                        <span class="font-semibold pr-4">{{FAQ_3_PERGUNTA|Quanto tempo tenho acesso?}}</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-5 pb-5 text-gray-400">{{FAQ_3_RESPOSTA|Resposta detalhada.}}</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="faq-item card-dark overflow-hidden scroll-reveal">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between" onclick="toggleFaq(this)">
+                        <span class="font-semibold pr-4">{{FAQ_4_PERGUNTA|Funciona para iniciantes?}}</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-5 pb-5 text-gray-400">{{FAQ_4_RESPOSTA|Resposta detalhada.}}</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 5 -->
+                <div class="faq-item card-dark overflow-hidden scroll-reveal">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between" onclick="toggleFaq(this)">
+                        <span class="font-semibold pr-4">{{FAQ_5_PERGUNTA|Quais as formas de pagamento?}}</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-5 pb-5 text-gray-400">{{FAQ_5_RESPOSTA|Resposta detalhada.}}</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 6 -->
+                <div class="faq-item card-dark overflow-hidden scroll-reveal">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between" onclick="toggleFaq(this)">
+                        <span class="font-semibold pr-4">{{FAQ_6_PERGUNTA|Preciso de algum conhecimento previo?}}</span>
+                        <svg class="faq-icon w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-5 pb-5 text-gray-400">{{FAQ_6_RESPOSTA|Resposta detalhada.}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-16 md:py-24 bg-gradient-hero">
+        <div class="max-w-3xl mx-auto px-4 text-center scroll-reveal">
+            <h2 class="font-display text-3xl md:text-4xl font-extrabold mb-4">
+                Sua Transformacao Comeca <span class="gradient-text">Agora</span>
+            </h2>
+            <p class="text-gray-300 text-lg mb-8 max-w-xl mx-auto">
+                {{CTA_FINAL_TEXTO|Nao deixe para depois. Cada dia que passa e um dia a menos de resultados.}}
+            </p>
+            <a href="{{CHECKOUT_URL|#}}" class="cta-button inline-block px-10 py-5 rounded-full text-white font-extrabold text-lg md:text-xl uppercase tracking-wide animate-glow mb-4">
+                {{CTA_OFERTA|QUERO COMECAR AGORA}}
+            </a>
+            <p class="text-gray-400 text-sm">
+                {{CTA_SUB|Acesso imediato | Garantia de [X] dias | Pagamento seguro}}
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm mb-2">
+                {{RAZAO_SOCIAL|Nome da Empresa LTDA}} — CNPJ: {{CNPJ|XX.XXX.XXX/XXXX-XX}}
+            </p>
+            <p class="text-gray-500 text-sm mb-4">
+                {{ENDERECO|Endereco da empresa}}
+            </p>
+            <div class="flex justify-center gap-6 text-sm text-gray-500">
+                <a href="{{LINK_TERMOS|#}}" class="hover:text-white transition-colors">Termos de Uso</a>
+                <a href="{{LINK_PRIVACIDADE|#}}" class="hover:text-white transition-colors">Politica de Privacidade</a>
+                <a href="{{LINK_CONTATO|#}}" class="hover:text-white transition-colors">Contato</a>
+            </div>
+            <p class="text-gray-600 text-xs mt-6">
+                Este produto nao garante a obtencao de resultados. Qualquer referencia ao desempenho nao e garantia de resultado futuro.
+            </p>
+        </div>
+    </footer>
+
+    <!-- BOTAO WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/{{WHATSAPP_NUMERO|5511999999999}}?text={{WHATSAPP_MENSAGEM|Oi! Tenho uma duvida sobre o produto.}}" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/40 hover:bg-green-600 transition-colors animate-bounce-subtle">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // === COUNTDOWN TIMER ===
+        function initCountdown() {
+            let endTime = localStorage.getItem('roasos_countdown_end');
+            if (!endTime) {
+                endTime = new Date().getTime() + (24 * 60 * 60 * 1000); // 24 horas
+                localStorage.setItem('roasos_countdown_end', endTime);
+            }
+            function update() {
+                const now = new Date().getTime();
+                const diff = endTime - now;
+                if (diff <= 0) {
+                    document.querySelectorAll('[id$="Hours"],[id$="Minutes"],[id$="Seconds"]').forEach(el => el.textContent = '00');
+                    return;
+                }
+                const h = Math.floor(diff / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                const pad = n => String(n).padStart(2, '0');
+                ['cHours','hHours'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = pad(h); });
+                ['cMinutes','hMinutes'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = pad(m); });
+                ['cSeconds','hSeconds'].forEach(id => { const el = document.getElementById(id); if(el) el.textContent = pad(s); });
+            }
+            update();
+            setInterval(update, 1000);
+        }
+        initCountdown();
+
+        // === STICKY HEADER (aparece ao rolar) ===
+        const stickyHeader = document.getElementById('stickyHeader');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 600) {
+                stickyHeader.style.transform = 'translateY(0)';
+            } else {
+                stickyHeader.style.transform = 'translateY(-100%)';
+            }
+            lastScroll = currentScroll;
+        });
+
+        // === FAQ ACCORDION ===
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+            // Fechar todos
+            document.querySelectorAll('.faq-content').forEach(c => { c.style.maxHeight = '0px'; });
+            document.querySelectorAll('.faq-icon').forEach(i => { i.style.transform = 'rotate(0deg)'; });
+            // Abrir o clicado se estava fechado
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // === SCROLL REVEAL ===
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // === SMOOTH SCROLL ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+    <!-- PIXELS DE RASTREAMENTO -->
+    <!-- {{FACEBOOK_PIXEL}} -->
+    <!-- {{GOOGLE_ANALYTICS}} -->
+    <!-- {{TIKTOK_PIXEL}} -->
+</body>
+</html>
