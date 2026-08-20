@@ -33,17 +33,17 @@ info() {
 
 sucesso() {
     echo -e "${GREEN}[OK]${NC} $1"
-    ((SUCESSO++))
+    SUCESSO=$((SUCESSO + 1))
 }
 
 aviso() {
     echo -e "${YELLOW}[AVISO]${NC} $1"
-    ((AVISOS++))
+    AVISOS=$((AVISOS + 1))
 }
 
 erro() {
     echo -e "${RED}[ERRO]${NC} $1"
-    ((ERROS++))
+    ERROS=$((ERROS + 1))
 }
 
 separador() {
@@ -233,7 +233,15 @@ fi
 echo ""
 info "Verificando diretorio Desktop..."
 
-DESKTOP_DIR="$HOME/Desktop"
+# Detecta o Desktop, incluindo redirecionamento para OneDrive (comum no Windows)
+DESKTOP_DIR=""
+for candidato in "$HOME/Desktop" "$HOME/OneDrive/Desktop" "$HOME/OneDrive/Area de Trabalho" "$HOME/OneDrive/Área de Trabalho"; do
+    if [ -d "$candidato" ]; then
+        DESKTOP_DIR="$candidato"
+        break
+    fi
+done
+DESKTOP_DIR="${DESKTOP_DIR:-$HOME/Desktop}"
 
 if [ -d "$DESKTOP_DIR" ]; then
     sucesso "Desktop encontrado: $DESKTOP_DIR"
